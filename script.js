@@ -1,21 +1,29 @@
 
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
 
     const contactForm = document.getElementById("contactForm");
 
-    contactForm.addEventListener("submit", function(event) {
+    contactForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
         // Get customer details
         const name = document.getElementById("name").value.trim();
+
         const email = document.getElementById("email").value.trim();
+
         const mobile = document.getElementById("phone").value.trim();
+
+        const address = document.getElementById("address").value.trim();
+
         const subject = document.getElementById("subject").value;
+
         const message = document.getElementById("message").value.trim();
 
-        // Bakery WhatsApp number
+
+        // Sweet Crumbs Bakery WhatsApp number
         const whatsappNumber = "918148649397";
+
 
         // Create WhatsApp message
         const whatsappMessage =
@@ -24,8 +32,10 @@ document.addEventListener("DOMContentLoaded", function() {
             "Name: " + name + "\n" +
             "Email: " + email + "\n" +
             "Mobile: " + mobile + "\n" +
+            "Address: " + address + "\n" +
             "Subject: " + subject + "\n" +
             "Message: " + message;
+
 
         // Create WhatsApp Web URL
         const whatsappURL =
@@ -34,11 +44,13 @@ document.addEventListener("DOMContentLoaded", function() {
             "&text=" +
             encodeURIComponent(whatsappMessage);
 
+
         // Show confirmation
         document.getElementById("formMessage").textContent =
             "Opening WhatsApp Web...";
 
-        // Navigate to WhatsApp
+
+        // Open WhatsApp
         window.location.href = whatsappURL;
 
     });
